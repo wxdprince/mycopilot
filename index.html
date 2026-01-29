@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern task manager application to organize your daily tasks">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Task Manager</h1>
+            <p class="subtitle">Stay organized and productive</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Add Task Section -->
+            <section class="add-task-section" aria-labelledby="add-task-heading">
+                <h2 id="add-task-heading" class="visually-hidden">Add a new task</h2>
+                <form class="task-form" id="taskForm">
+                    <div class="form-group">
+                        <label for="taskInput" class="form-label">New Task</label>
+                        <div class="input-wrapper">
+                            <input
+                                type="text"
+                                id="taskInput"
+                                class="task-input"
+                                placeholder="Enter a new task..."
+                                autocomplete="off"
+                                aria-describedby="task-help"
+                            >
+                            <button type="submit" class="btn btn-primary" aria-label="Add task">
+                                <span class="btn-icon">+</span>
+                                <span class="btn-text">Add</span>
+                            </button>
+                        </div>
+                        <small id="task-help" class="help-text">Press Enter or click Add to create a task</small>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Tasks Display Section -->
+            <section class="tasks-section" aria-labelledby="tasks-heading">
+                <h2 id="tasks-heading" class="section-heading">
+                    Tasks
+                    <span class="task-count" aria-live="polite" aria-atomic="true">
+                        <span id="totalTasks">0</span> total
+                    </span>
+                </h2>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-state-icon">📝</div>
+                    <p>No tasks yet. Create one to get started!</p>
+                </div>
+
+                <!-- Tasks List -->
+                <ul class="tasks-list" id="tasksList" role="list"></ul>
+
+                <!-- Task Stats -->
+                <div class="task-stats" id="taskStats" style="display: none;">
+                    <div class="stat">
+                        <span class="stat-label">Completed:</span>
+                        <span class="stat-value" id="completedCount">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Remaining:</span>
+                        <span class="stat-value" id="remainingCount">0</span>
+                    </div>
+                </div>
+
+                <!-- Clear Completed Button -->
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    id="clearCompletedBtn"
+                    style="display: none;"
+                    aria-label="Delete all completed tasks"
+                >
+                    Clear Completed
+                </button>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Stay focused, stay productive</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
